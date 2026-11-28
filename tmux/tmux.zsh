@@ -9,9 +9,29 @@ _tmx_server() {
   launchctl kickstart "gui/$(id -u)/com.anindo.tmux-server" >/dev/null 2>&1 || return 0
   local i
   for i in {1..30}; do
-    tmux show -gv exit-empty >/dev/null 2>&1 && return 0
+    tmux show -gv exit-empty >/dev/null 2>&1 && break
     sleep 0.1
   done
+  _tmx_wait_restore
+}
+
+# A fresh server restores the last tmux-resurrect save (tmux-continuum), and the
+# restore ends by moving every attached client to the session that was active
+# at save time. Wait until all saved panes exist (max ~10s), plus a short grace
+# period for that final step, so tmx attaches only after the restore is done.
+_tmx_wait_restore() {
+  [[ $(tmux show -gv @continuum-restore 2>/dev/null) == on ]] || return 0
+  local last
+  for last in ~/.local/share/tmux/resurrect/last ~/.tmux/resurrect/last; do
+    [[ -e $last ]] && break
+  done
+  [[ -e $last ]] || return 0
+  local want=$(grep -c '^pane' "$last") i
+  for i in {1..100}; do
+    (( $(tmux list-panes -a 2>/dev/null | wc -l) >= want )) && break
+    sleep 0.1
+  done
+  sleep 1
 }
 
 # tmx: sessions for this folder (<folder>, <folder>-2, ...).
