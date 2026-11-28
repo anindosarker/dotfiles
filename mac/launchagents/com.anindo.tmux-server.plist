@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Starts the tmux server at login, outside VS Code, so quitting or crashing
+  VS Code does not stop tmux sessions or the agents running in them.
+  VS Code terminals only attach to this server (tmx / tmxa).
+  Linked from ~/Library/LaunchAgents; see symlink-instructions.md.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.anindo.tmux-server</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/tmux</string>
+    <string>start-server</string>
+  </array>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <!-- tmux forks its server into its own process group; keep launchd from killing it when this job exits -->
+  <key>AbandonProcessGroup</key>
+  <true/>
+
+  <!-- launchd starts with a minimal environment; panes, plugins and the colortag script need these -->
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/Users/anindosarker/.pyenv/shims:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>SHELL</key>
+    <string>/bin/zsh</string>
+    <key>LANG</key>
+    <string>en_US.UTF-8</string>
+    <key>LC_ALL</key>
+    <string>en_US.UTF-8</string>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/tmp/tmux-server-launchagent.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/tmux-server-launchagent.log</string>
+</dict>
+</plist>

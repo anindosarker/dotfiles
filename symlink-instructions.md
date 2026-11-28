@@ -110,3 +110,14 @@ Shell helpers `tmx` (main session for the folder) and `tmxn` (new session `<fold
 ```bash
 [[ -f ~/.dotfiles/tmux/tmux.zsh ]] && source ~/.dotfiles/tmux/tmux.zsh
 ```
+
+### tmux server LaunchAgent (macOS)
+
+Starts the tmux server at login, outside VS Code, so quitting or crashing VS Code does not stop tmux sessions or the agents in them. `tmx`, `tmxn` and `tmxa` also start it through launchd when no server is running.
+
+```bash
+ln -sf ~/.dotfiles/mac/launchagents/com.anindo.tmux-server.plist ~/Library/LaunchAgents/com.anindo.tmux-server.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.anindo.tmux-server.plist
+```
+
+The plist hardcodes `/Users/anindosarker` in PATH; change it for another user.

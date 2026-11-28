@@ -1,9 +1,24 @@
 # tmux helpers, sourced from ~/.zshrc
 
+# Start the tmux server through launchd (LaunchAgent com.anindo.tmux-server)
+# when none is running, so it never becomes a child of VS Code. Quitting or
+# crashing VS Code then leaves the sessions and their agents running.
+_tmx_server() {
+  # show-options needs a running server (even one with no sessions)
+  tmux show -gv exit-empty >/dev/null 2>&1 && return 0
+  launchctl kickstart "gui/$(id -u)/com.anindo.tmux-server" >/dev/null 2>&1 || return 0
+  local i
+  for i in {1..30}; do
+    tmux show -gv exit-empty >/dev/null 2>&1 && return 0
+    sleep 0.1
+  done
+}
+
 # tmx: sessions for this folder (<folder>, <folder>-2, ...).
 # none: create <folder>. one: join it. several: join and show the list to pick from.
 unalias tmx 2>/dev/null
 tmx() {
+  _tmx_server
   local base="$(basename "$PWD")"
   local -a mine
   mine=(${(f)"$(tmux ls -F '#S' 2>/dev/null | awk -v b="$base" '$0==b || index($0, b"-")==1 && substr($0, length(b)+2) ~ /^[0-9]+$/')"})
@@ -22,6 +37,7 @@ tmx() {
 # tmxn: always start a fresh session in this folder: <folder>-2, <folder>-3, ...
 # Jump between all sessions from inside tmux with prefix s.
 tmxn() {
+  _tmx_server
   local base="$(basename "$PWD")" n=2
   while tmux has-session -t "=$base-$n" 2>/dev/null; do ((n++)); done
   tmux new-session -s "$base-$n" -c "$PWD"
@@ -30,6 +46,7 @@ tmxn() {
 # tmxa <name>: attach to a session (prefix of the name is enough if unique).
 # Inside tmux it switches instead. No name: list sessions to pick from.
 tmxa() {
+  _tmx_server
   if [[ -z $1 ]]; then
     if [[ -n $TMUX ]]; then tmux choose-tree -s; else tmux a \; choose-tree -s; fi
   elif [[ -n $TMUX ]]; then
