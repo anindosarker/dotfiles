@@ -241,11 +241,12 @@ fi
 
 ## Skills and CLAUDE.md
 
-`skills/` holds my own Claude Code skills (`autopilot`, `write-handoff`, `expedition`). `CLAUDE.md` holds my global instructions. Both are symlinked into `~/.claude`:
+My own Claude Code skills live in their own repo: [anindosarker/skills](https://github.com/anindosarker/skills). `CLAUDE.md` holds my global instructions. Both are symlinked into `~/.claude`:
 
 ```bash
+git clone https://github.com/anindosarker/skills.git ~/Work/Personal/skills
 mkdir -p ~/.claude/skills
-for s in ~/.dotfiles/claude/skills/*; do ln -s "$s" ~/.claude/skills/; done
+for s in ~/Work/Personal/skills/skills/*; do ln -s "$s" ~/.claude/skills/; done
 ln -s ~/.dotfiles/claude/CLAUDE.md ~/.claude/CLAUDE.md
 ```
 
