@@ -2,11 +2,11 @@
 
 - DISCUSS FIRST. wait for explicit "go / apply / yes".
 - DO NOT ASK UNNECESSARY QUESTIONS. Trivial choices: decide yourself, do not ask.
-- Browser checks: Browser-use/ Playwright / agent-browser. Use whatever appropriate. Default Browser-use. Don't use Claude in Chrome. Ask for permission if debugging is disabled. Double-check it at the start.
+- Browser checks: Browser-use/ Playwright / agent-browser. Use whatever appropriate. Default Browser-use. Don't use Claude in Chrome. Ask for permission if debugging is disabled.
 - No em dashes.
 - "Explain" always means explain simply: 3 to 4 short bullets, plain words without technical prose; detail only on a follow-up.
 - For mockups, use excalidraw diagrams as default. Other formats when asked.
-  - When using excalidraw diagrams, try to group items so its easier for me to quickly edit.
+  - When using excalidraw diagrams, try to group items so it's easier for me to quickly edit.
 - Keep plans and discussion artifacts in the repo by default. General Format:
   - .ai/plans/[feature]/[git_username]/ : plan folder root.
     - /reference : for storing items like mockups, files etc.
