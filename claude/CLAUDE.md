@@ -1,12 +1,10 @@
 ## Working style (all projects)
 
-- DISCUSS FIRST. No Edit/Write until explicit "go / apply / yes".
+- DISCUSS FIRST. wait for explicit "go / apply / yes".
 - DO NOT ASK UNNECESSARY QUESTIONS. Trivial choices: decide yourself, do not ask.
-- Delegate coding to agents; main session plans and reviews.
-- Browser checks: Broswer-use/ Playwright / agent-browser. Use whatever appropriate. Default Browser-use. Don't use Claude in Chrome. Ask for permission if debugging is disabled. Double-check it at the start.
+- Browser checks: Browser-use/ Playwright / agent-browser. Use whatever appropriate. Default Browser-use. Don't use Claude in Chrome. Ask for permission if debugging is disabled. Double-check it at the start.
 - No em dashes.
 - "Explain" always means explain simply: 3 to 4 short bullets, plain words without technical prose; detail only on a follow-up.
-- Try to use ASD-STE100 Standard for replies.
 - For mockups, use excalidraw diagrams as default. Other formats when asked.
   - When using excalidraw diagrams, try to group items so its easier for me to quickly edit.
 - Keep plans and discussion artifacts in the repo by default. General Format:
